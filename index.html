@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed Store – Devenir partenaire restaurant</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="https://speedsweida.com/icons/store-192.png">
+<style>body{margin:0;background:#0b0b0b;color:#fff;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#d4a72c}</style>
+</head>
+<body>
+<p id="w">Speed Store…</p>
+<!-- store.speedsweida.com : affiche la page « Speed Store » du site Speed (toujours la dernière version) -->
+<script>
+(async () => {
+  const SITES = ['https://speedsweida.com/', 'https://speedsweida.github.io/speed/'];
+  for (const S of SITES) {
+    try {
+      const r = await fetch(S + 'store/index.html', { cache: 'no-cache' });
+      if (!r.ok) continue;
+      const h = (await r.text()).replace('<base href="../">', '<base href="' + S + '">');
+      document.open(); document.write(h); document.close();
+      return;
+    } catch (e) {}
+  }
+  document.getElementById('w').innerHTML = '<a href="' + SITES[0] + 'store/">Speed Store</a>';
+})();
+</script>
+</body>
+</html>
